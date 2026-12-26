@@ -406,27 +406,7 @@
 
 (use-package tramp-rpc
   :after tramp
-  :straight (:host github :repo "ArthurHeymans/emacs-tramp-rpc" :files ("lisp/*.el"))
-  :config
-  (defun my/tramp-rpc-disable-undo-in-buffer (buffer)
-    "Disable undo in BUFFER when it is live."
-    (when (buffer-live-p buffer)
-      (with-current-buffer buffer
-        (buffer-disable-undo))))
-
-  (defun my/tramp-rpc-disable-buffer-undo (_vec _process buffer &optional stderr-buffer)
-    "Disable undo in TRAMP-RPC connection buffers."
-    (dolist (buf (list buffer stderr-buffer))
-      (my/tramp-rpc-disable-undo-in-buffer buf)))
-
-  (unless (advice-member-p #'my/tramp-rpc-disable-buffer-undo
-                           #'tramp-rpc--set-connection)
-    (advice-add 'tramp-rpc--set-connection
-                :after #'my/tramp-rpc-disable-buffer-undo))
-
-  (dolist (buf (buffer-list))
-    (when (string-prefix-p "*tramp/rpc " (buffer-name buf))
-      (my/tramp-rpc-disable-undo-in-buffer buf))))
+  :straight (:host github :repo "ArthurHeymans/emacs-tramp-rpc" :files ("lisp/*.el")))
 
 (use-package agent-shell
   :commands agent-shell)
